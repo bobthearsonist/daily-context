@@ -184,7 +184,7 @@ function walk(root: string, directory: string, paths: string[]): void {
     }
 
     if (entry.isFile() && entry.name.endsWith(".md")) {
-      paths.push(relative(root, absolutePath).split("/").join("/"));
+      paths.push(relative(root, absolutePath).replace(/\\/g, "/"));
     }
   }
 }

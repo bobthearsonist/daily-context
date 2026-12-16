@@ -147,7 +147,7 @@ function walk(directory: string, paths: string[]): void {
     }
 
     if (entry.isFile() && entry.name.endsWith(".md")) {
-      paths.push(relative(FIXTURE_VAULT, absolutePath).split("/").join("/"));
+      paths.push(relative(FIXTURE_VAULT, absolutePath).replace(/\\/g, "/"));
     }
   }
 }
